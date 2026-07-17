@@ -14,11 +14,11 @@ locals {
   instance_configs = {
     for name, config in local.instance_configs_raw :
     name => {
-      instance_type    = config.instance_type
-      is_private       = try(config.is_private, true)
-      root_volume_size = try(config.root_volume_size, 20)
-      root_volume_type = try(config.root_volume_type, "gp3")
-      tags             = try(config.tags, {})
+      instance_type       = config.instance_type
+      is_private          = try(config.is_private, true)
+      root_volume_size    = try(config.root_volume_size, 20)
+      root_volume_type    = try(config.root_volume_type, "gp3")
+      tags                = try(config.tags, {})
       security_group_name = try(config.security_group_name, "sg-app")
       # Asignar subred rotando entre disponibles
       subnet_id = (
@@ -31,7 +31,7 @@ locals {
 
   # Combinar tags por defecto con tags personalizados
   default_tags = {
-    ManagedBy   = "Terraform"
-    CreatedAt   = timestamp()
+    ManagedBy = "Terraform"
+    CreatedAt = timestamp()
   }
 }
