@@ -3,7 +3,7 @@ module "app_servers" {
   for_each = local.instance_configs
   source   = "../.."
 
-  environment   = "dev"
+  environment   = var.environment
   instance_type = each.value.instance_type
   vpc_id        = var.vpc_id
   
